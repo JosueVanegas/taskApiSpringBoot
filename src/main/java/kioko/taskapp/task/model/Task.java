@@ -6,6 +6,7 @@ import lombok.*;
 import java.util.UUID;
 
 @Entity
+@Table(name = "tasks")
 @Getter
 @Setter
 @Builder
@@ -15,9 +16,15 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    private String title;
-    private String description;
-    @Enumerated(EnumType.STRING)
-    private TaskStatus status = TaskStatus.DONE;
-}
 
+    @Column(nullable = false, length = 120)
+    private String title;
+
+    @Column(length = 300)
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private TaskStatus status = TaskStatus.TODO;
+}
