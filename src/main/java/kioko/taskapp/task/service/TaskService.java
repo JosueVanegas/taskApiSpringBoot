@@ -17,7 +17,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class TaskService {
+public class TaskService implements ITaskService {
 
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
@@ -63,7 +63,7 @@ public class TaskService {
         taskRepository.deleteById(id);
     }
 
-    private Task findOrThrow(UUID id) {
+    public Task findOrThrow(UUID id) {
         return taskRepository.findById(id)
                 .orElseThrow(() -> ResourceNotFoundException.task(id));
     }
